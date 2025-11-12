@@ -1,0 +1,64 @@
+spring:
+    application:
+        name: laboratory-management-system
+
+    # Database Configuration
+    datasource:
+#        url: jdbc:postgresql://localhost:5432/labmanager
+#        username: postgres
+#        password: PASSWORD
+        url: ${DBURL}
+        username: ${DBUSERNAME}
+        password: ${DBPASSWORD}
+        driver-class-name: org.postgresql.Driver
+        hikari:
+            maximum-pool-size: 10
+            minimum-idle: 5
+            connection-timeout: 30000
+            idle-timeout: 600000
+            max-lifetime: 1800000
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: false
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.PostgreSQLDialect
+                format_sql: true
+                jdbc:
+                    batch_size: 20
+                    fetch_size: 50
+                order_inserts: true
+                order_updates: true
+                connection:
+                    characterEncoding: UTF8
+                    useUnicode: true
+                physical_naming_strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+        open-in-view: false
+
+    flyway:
+        enabled: true
+        baseline-on-migrate: true
+
+    # JWT Configuration
+    jwt:
+        secret: ${JWTSECRETKEY}
+        expiration: 518400000
+#        secret: #SECRET_KEY
+#        expiration: #EXP   # X DAYS/HOURES
+
+# Logging Configuration
+logging:
+    level:
+        root: INFO
+        com.laboratory: DEBUG
+        org.hibernate.SQL: DEBUG
+        org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+        org.hibernate.tool.schema.internal: DEBUG
+
+# Server Configuration
+server:
+    port: 8082
+    servlet:
+        context-path: /labmanager

@@ -42,12 +42,12 @@ spring-boot-*.log
 *.log
 
 # Application properties with sensitive data
-application.properties
-application.yml
-application-*.properties
-application-*.yml
-!application-example.properties
-!application-example.yml
+#application.properties
+#application.yml
+#application-*.properties
+#application-*.yml
+#!application-example.properties
+#!application-example.yml
 
 
 #development files
